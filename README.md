@@ -1,5 +1,7 @@
 # FullHex
 
+**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/fullhex/kaiekkbjpleiknlcldekffadmobdeahd) · [Firefox Add-on](https://addons.mozilla.org/en-US/firefox/addon/fullhex/)
+
 A tiny Manifest V3 browser extension (Chrome + Firefox) that removes the blank
 blue ad-space gutters on [colonist.io](https://colonist.io) so the game board
 fills the window.

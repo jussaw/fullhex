@@ -14,8 +14,7 @@ Store Developer Dashboard's "Privacy Policy URL" field.
 
 ```
 privacy-policy/
-├── web/      # the Next.js application
-└── devops/   # deploy.sh
+└── web/      # the Next.js application
 ```
 
 ## Run locally
@@ -30,12 +29,18 @@ Other scripts: `pnpm build` / `pnpm start` (production), `pnpm lint`, `pnpm form
 
 ## Deploy
 
-On the server (Docker required):
+Every push to `main` that touches `privacy-policy/` publishes a multi-arch
+(`linux/amd64` + `linux/arm64`) image to
+[`ghcr.io/jussaw/fullhex-privacy`](https://github.com/jussaw/fullhex/pkgs/container/fullhex-privacy)
+— see `.github/workflows/privacy.yml`. It is a public package, so no login is needed to pull it:
 
 ```bash
-devops/deploy.sh
+docker run -p 3000:3000 ghcr.io/jussaw/fullhex-privacy:latest
 ```
 
-This pulls the latest commit, rebuilds the image, and runs the container bound to host port
-**23414** (`23414:3000`). Point the reverse proxy for `fullhex.jussaw.com` at
-`127.0.0.1:23414`.
+The live site runs that image on a Raspberry Pi as part of the `sites` stack
+(`portainer-compose/pi4/sites`), deployed by
+[jussaw-server](https://github.com/jussaw/jussaw-server) — it is not built on the server, and
+this folder holds no deploy script. The container binds host port **23414**; the reverse proxy
+for `fullhex.jussaw.com` points at `127.0.0.1:23414`. The `web/docker-compose.yml` here is for
+**local** builds only.

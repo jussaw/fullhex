@@ -1,3 +1,7 @@
+# Local builds only. Production is not deployed from this file: CI publishes
+# ghcr.io/jussaw/fullhex-privacy on every push to main, and jussaw-server
+# deploys the `sites` stack (portainer-compose/pi4/sites) from that image.
+# Running this on the node would stand up a second, competing compose project.
 name: fullhex-privacy
 services:
   web:

@@ -39,7 +39,7 @@ docker run -p 3000:3000 ghcr.io/jussaw/fullhex-privacy:latest
 ```
 
 The live site runs that image on a Raspberry Pi as part of the `sites` stack
-(`portainer-compose/pi4/sites`), deployed by
+(`homelab-stacks/pi4/sites`), deployed by
 [jussaw-server](https://github.com/jussaw/jussaw-server) — it is not built on the server, and
 this folder holds no deploy script. The container binds host port **23414**; the reverse proxy
 for `fullhex.jussaw.com` points at `127.0.0.1:23414`. The `web/docker-compose.yml` here is for

@@ -1,14 +1,12 @@
-# Local builds only. Production is not deployed from this file: CI publishes
-# ghcr.io/jussaw/fullhex-privacy on every push to main, and jussaw-server
-# deploys the `sites` stack (homelab-stacks/pi4/sites) from that image.
-# Running this on the node would stand up a second, competing compose project.
+# Local builds only. The live site runs the image that CI publishes, not this
+# file: see .github/workflows/privacy.yml.
 name: fullhex-privacy
 services:
   web:
     container_name: fullhex-privacy-web
     build: .
     ports:
-      - "23414:3000"
+      - "3000:3000"
     environment:
       - NODE_ENV=production
     restart: always

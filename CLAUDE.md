@@ -41,6 +41,13 @@ Use [Conventional Commits](https://www.conventionalcommits.org): `type(scope): s
 
 Example: `build(packaging): add CRX and XPI packaging scripts`.
 
+## Hosting details
+
+This repo is public. Keep details of where and how the privacy site is hosted out
+of it, including commit messages, branch names and PR text: machine and host names,
+hardware, other repositories, deploy and update tools, addresses, host ports and
+host paths. Write "the host" if it has to be mentioned.
+
 ## Architecture
 
 The core problem and solution are non-obvious and worth understanding before changing anything:

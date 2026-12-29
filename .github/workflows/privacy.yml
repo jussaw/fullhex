@@ -64,17 +64,16 @@ jobs:
       - name: Build
         run: pnpm build
 
-  # Publishes the deployable image to GHCR. Gated on `quality` because pi4's
-  # watchtower auto-deploys ghcr.io/...:latest — an image published from a red
-  # build would ship straight to production. Lives in this workflow rather than
-  # its own file precisely so `needs:` can express that gate.
+  # Publishes the deployable image to GHCR. Gated on `quality` so that an image
+  # is never published from a red build. Lives in this workflow rather than its
+  # own file precisely so `needs:` can express that gate.
   #
   # The image is named fullhex-privacy, not fullhex: this repo's primary
   # artifact is the browser extension, and the image is only the privacy site.
   #
-  # Built on two native runners rather than one with QEMU: pi4 is aarch64 and
-  # emulating a Next.js build would take tens of minutes. Standard runners,
-  # including ubuntu-24.04-arm, are free on public repositories.
+  # Built on two native runners rather than one with QEMU: emulating a Next.js
+  # build for arm64 would take tens of minutes. Standard runners, including
+  # ubuntu-24.04-arm, are free on public repositories.
   publish-image:
     name: publish-image (${{ matrix.platform }})
     needs: quality
@@ -145,7 +144,7 @@ jobs:
 
   # Joins the two per-architecture digests into one multi-arch manifest, so a
   # single `ghcr.io/jussaw/fullhex-privacy:latest` serves the right image to
-  # pi4 (arm64) and to an x86 host alike.
+  # arm64 and amd64 hosts alike.
   publish-manifest:
     name: publish-manifest
     needs: publish-image

@@ -19,7 +19,7 @@ This repo holds two independent projects:
 | Path | What it is |
 | --- | --- |
 | [`extension/`](extension/) | The browser extension itself — plain JS/CSS, no build step, no dependencies. This is the product. |
-| [`privacy-policy/`](privacy-policy/) | A small self-hosted Next.js site that serves the extension's privacy policy, required for Chrome Web Store publishing. |
+| [`privacy-policy/`](privacy-policy/) | A small Next.js site that serves the extension's privacy policy, required for Chrome Web Store publishing. |
 
 Each directory has its own README with full details:
 
